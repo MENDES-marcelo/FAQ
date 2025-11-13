@@ -1,0 +1,54 @@
+[
+  {
+    "pergunta": "O que é Atividades Complementares (AC) ?",
+    "resposta": "São atividades em que o aluno busca conhecimentos complementares relacionados ao seu curso, como leituras de artigos e livros, filmes, documentários, visitas à museus, etc; sendo necessário cumprir uma carga horária mínima de acordo com o curso. O manual das AC’s fica em: Área do aluno>AVA>Minhas comunidades>Sigla do curso."
+  },
+  {
+    "pergunta": "O que é a Extensão Universitária?",
+    "resposta": "São atividades que serão produzidas pelos alunos e compartilhadas para a comunidade a fim de disseminar os conhecimentos adquiridos durante a graduação. É necessário cumprir 10% da carga horária do curso; dentre as atividades estão panfletos, trabalho voluntário, entre outros. O manual da extensão está em: Área do aluno>AVA>Minhas comunidades>Sigla do curso."
+  },
+  {
+    "pergunta": "As provas são presenciais ou on-line?",
+    "resposta": "As provas são presenciais e realizadas em seu polo de matrícula. Somente introdução à educação a distância, Estudos Disciplinares (ED) e disciplina optativa possuem avaliações on-line no AVA que ficam disponíveis durante o período de prova."
+  },
+  {
+    "pergunta": "Como funcionam as Dependências (DP)?",
+    "resposta": "Se pegar DP, será preciso matricular nessas matérias no semestre seguinte em Área do aluno>Secretaria Virtual>Serviços e terá o custo de 10% do valor da mensalidade por DP. Caso o aluno tenha quatro ou mais DP é preciso aceitar a ‘tutela’ que consiste em ter a grade curricular ajustada pelo coordenador do curso."
+  },
+  {
+    "pergunta": "Como funciona as atividades do AVA?",
+    "resposta": "Cada disciplina do AVA tem as seguintes características: Livro-texto, slides da aula, teleaulas, questionário de unidade e atividades de teleaula. Tanto livro-texto, quanto slides podem ser baixados para estudar posteriormente; o **Questionário de Unidade vale nota** e o aluno tem até 3 tentativas, sendo que a partir da 2° tentativa o somatório das notas é dividido pelo número de tentativas realizadas; Atividades de Teleaula **não valem nota**, mas sim **presença** na matéria, como se fossem a chamada e, portanto devem ser realizadas."
+  },
+  {
+    "pergunta": "Até quando posso realizar as atividades do AVA?",
+    "resposta": "O aluno pode realizar até o final do período de provas, mas evite acumular matérias para melhor aproveitamento dos estudos."
+  },
+  {
+    "pergunta": "Onde consigo meu boleto?",
+    "resposta": "O boleto fica em Área do aluno>Secretária virtual>Boletos. Atenção – A UNIP não envia boletos via whatsapp, email ou correio, o aluno deve seguir o caminho fornecido para adquirir o boleto."
+  },
+  {
+    "pergunta": "O que são as práticas dos cursos FLEX?",
+    "resposta": "Apesar da graduação ser a distância, os cursos da modalidade Flex possuem atividades presenciais fornecidas pela UNIP, preferencialmente aos sábados, mas que podem ser durante a semana também e será enviado aos alunos o cronograma dessas práticas antes de seu início. Nem sempre será no polo de matrícula, portanto é preciso atenção às informações recebidas de seu polo."
+  },
+  {
+    "pergunta": "O que é o PIM ?",
+    "resposta": "Projeto Integrado Multidisciplinar (PIM) é um trabalho de pesquisa bimestral realizado pelos alunos dos cursos tecnológicos utilizando as disciplinas do bimestre corrente. Quando liberado, o PIM é disponibilizado no AVA em minhas disciplinas onde terá uma video-aula explicativa, manual e fórum de discussão; pode ser feito em grupo de até 6 pessoas em Fórum de discussão>Formação de grupo."
+  },
+  {
+    "pergunta": "Como posso dispensar matérias?",
+    "resposta": "Após matriculado, os alunos que possuírem outras graduações, fica disponível na área do aluno um campo chamado ‘Aproveitamento de Estudos’ onde o aluno enviará o pdf do histórico escolar e do conteúdo programático (para aqueles que vêm de outra instituição de ensino superior) ou enviar o histórico escolar nos dois campos disponíveis (se forem alunos da UNIP). Após o envio, aguardar a análise do coordenador para receber o documento das dispensas, a análise pode levar até 45 dias."
+  },
+  {
+    "pergunta": "Preciso estar com a documentação em dia?",
+    "resposta": "Sim, pois na ausência de um documento o aluno fica impossibilitado de fazer rematrícula, portanto é aconselhável enviar o mais breve possível. Para enviar vá em Área do aluno>Secretaria Virtual>Envio de Documentos. Pode tirar foto com o celular e enviar, apenas certifique que está legível na foto."
+  },
+  {
+    "pergunta": "Meu curso tem estágio obrigatório?",
+    "resposta": "Se for bacharelado, sim, possui estágio obrigatório e deve ser consultado os detalhes em Área do aluno>Procedimentos e Orientações de Estágio onde terá o manual de estágio e o kit do estudante - estágio obrigatório; Se for Curso Superior Tecnológico, os cursos não têm obrigatoriedade do estágio, mas caso comece um seguir o mesmo caminho, mas seguir o kit do estudante - estágio não obrigatório."
+  },
+  {
+    "pergunta": "Posso entrar em contato com meu polo se ainda estiver com dúvidas?",
+    "resposta": "Sim, caso ainda tenha dúvida pode sempre entrar em contato com polo para melhores esclarecimetos!"
+  }
+]

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo da Média | Auxílio Acadêmico</title>
+    <link rel="stylesheet" href="css/style.css"> 
+    
+    <style>
+        /* Estilização específica para os blocos de cálculo */
+        .bloco-selecao, .bloco-calculo, .bloco-resultado {
+            background-color: var(--cor-texto-claro); 
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 500px; 
+        }
+        
+        .botoes-curso button {
+            /* Faz com que os botões de regra fiquem lado a lado no desktop */
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: 48%; 
+            margin: 5px 1%;
+        }
+
+        /* Estilo dos campos de input */
+        input[type="number"] {
+            width: calc(50% - 10px); 
+            padding: 10px;
+            margin: 10px 0 20px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box; 
+            font-size: 1em;
+        }
+
+        /* Ajuste a margem do segundo input para ficar ao lado do primeiro */
+        input#nota1 {
+            margin-right: 5px;
+        }
+        input#nota2 {
+            margin-left: 5px;
+        }
+
+        /* --- Estilos do Modal (Pop-up) --- */
+.modal {
+    display: none; /* Escondido por padrão */
+    position: fixed; /* Fixa na tela */
+    z-index: 1000; /* Garante que fique acima de todos os outros elementos */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Permite scroll se o conteúdo for grande */
+    background-color: rgba(0,0,0,0.7); /* Fundo escuro (overlay) */
+}
+
+.modal-conteudo {
+    background-color: var(--cor-texto-claro); /* Branco */
+    margin: 15% auto; /* 15% do topo e centralizado */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 90%; /* Bom para mobile */
+    max-width: 400px; /* Limite para desktop */
+    border-radius: 10px;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.fechar-modal {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 5px;
+    right: 10px;
+}
+
+.fechar-modal:hover,
+.fechar-modal:focus {
+    color: var(--cor-principal);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Estilos de status para o modal */
+.status-aprovado {
+    color: green;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.status-reprovado {
+    color: red;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+        /* Responsividade para inputs no celular */
+        @media (max-width: 550px) {
+            .botoes-curso button {
+                
+                width: 100%;
+                margin: 5px 0;
+            }
+            input[type="number"] {
+                width: 100%; 
+                margin: 5px 0 15px 0;
+            }
+            input#nota1, input#nota2 {
+                margin: 5px 0 15px 0;
+            }
+        }
+    </style>
+    
+</head>
+<body>
+    <header>
+        <h1>Auxílio Acadêmico</h1>
+    </header>
+    
+    <main>
+        <h2>Cálculo da Média Final</h2>
+        
+        <div class="bloco-selecao">
+            <p><strong>Passo 1:</strong> Selecione a regra de aprovação (baseada no ano de ingresso):</p>
+            <div class="botoes-curso">
+                <button id="btn-bacharelado-nova" class="botao pequeno">BACHARELADO</button>
+                <button id="btn-tecnologo-nova" class="botao pequeno">TECNÓLOGO</button>
+                <button id="btn-praticas-nova" class="botao pequeno">PRÁTICAS</button>
+                <button id="btn-antiga" class="botao pequeno">Ingressantes até 2022</button>
+            </div>
+            
+            <p id="regra-vigente" style="margin-top: 15px; font-weight: bold; text-align: center;">Selecione uma opção acima para prosseguir.</p>
+        </div>
+
+        <div class="bloco-calculo" style="display:none;" id="bloco-input">
+            <p><strong>Passo 2:</strong> Insira suas notas (1ª e 2ª Avaliação):</p>
+                <input type="number" id="nota-prova" placeholder="Nota Prova" min="0" max="10" step="0.1" style="display:none;">
+                <input type="number" id="nota-ava" placeholder="Nota AVA" min="0" max="10" step="0.1" style="display:none;">
+                <input type="number" id="nota-pim" placeholder="Nota PIM" min="0" max="10" step="0.1" style="display:none;">
+                <input type="number" id="nota-relatorio" placeholder="Nota Relatório (R)" min="0" max="10" step="0.1" style="display:none;">
+            <button id="btn-calcular" class="botao">CALCULAR MÉDIA</button>
+        </div>
+
+        <div id="bloco-exame" class="bloco-calculo" style="display:none; margin-top: 25px; border-top: 2px solid #ddd; padding-top: 15px;">
+            <h3 style="color: var(--cor-principal);">Etapa Opcional: Cálculo do Exame</h3>
+            <p id="media-para-exame" style="font-weight: bold;"></p>
+    
+             <input type="number" id="nota-exame" placeholder="Exame" min="0" max="10" step="0.1" style="display:inline-block;">
+
+            <button id="btn-calcular-exame" class="botao principal">CALCULAR EXAME</button>
+        </div>
+
+<div id="resultado" style="display:none;"></div>
+
+        <div id="resultado" class="bloco-resultado" style="display:none;">
+            <h3>Resultado da Aprovação:</h3>
+            </div>
+
+    </main>
+    <div id="modal-resultado" class="modal">
+    <div class="modal-conteudo">
+        <span class="fechar-modal">&times;</span>
+        <h3 id="modal-titulo">Resultado da Média</h3>
+        <p id="modal-status"></p>
+        <p id="modal-detalhes"></p>
+        
+    </div>
+</div>
+    
+    <footer></footer>
+    
+    <script src="media.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+:root {
+    /* Variáveis de Cores */
+    --cor-principal: #003366; 
+    --cor-fundo: #f4f4f9;    
+    --cor-texto: #333;       
+    --cor-texto-claro: #ffffff; 
+}
+
+/* Estilos Globais */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; 
+}
+
+/* Cor: Header e Footer*/
+header, footer {
+    background-color: var(--cor-principal);
+    color: var(--cor-texto-claro);
+    padding: 15px 20px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+/* Conteúdo Principal (Onde os botões e informações vão) */
+main {
+    flex-grow: 1; 
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Estilo dos Botões (Consistente com Header/Footer) */
+.botao {
+    width: 90%;
+    max-width: 350px; 
+    padding: 15px 20px;
+    margin: 15px 0;
+    background-color: var(--cor-principal);
+    color: var(--cor-texto-claro);
+    text-decoration: none; 
+    text-align: center;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 8px; 
+    transition: background-color 0.3s ease; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.botao:hover {
+    /* Escurece levemente no hover para feedback visual */
+    background-color: #004080; 
+}
+
+/* --- Estilização da Seção FAQ --- */
+
+/* Onde todas as perguntas estão contidas */
+#faq-container {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Estilo para cada item do FAQ */
+.faq-item {
+    border: 1px solid #ddd; /* Borda leve para separar os itens */
+    border-radius: 6px;
+    margin-bottom: 10px;
+    background-color: var(--cor-texto-claro, #ffffff); /* Fundo branco ou claro */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); /* Sombra suave */
+}
+
+/* Estilo da Pergunta (o cabeçalho clicável) */
+.faq-item summary {
+    font-weight: bold;
+    padding: 15px 20px;
+    cursor: pointer;
+    background-color: #f7f7f7; /* Cor de fundo leve para o cabeçalho */
+    border-radius: 6px;
+    outline: none; /* Remove a borda azul ao clicar */
+    transition: background-color 0.2s;
+    color: var(--cor-principal, #003366); /* Cor da pergunta */
+    list-style: none; /* Remove o marcador padrão do summary */
+}
+
+/* Adiciona um ícone customizado de flecha/sinal de mais */
+.faq-item summary::marker {
+    display: none; /* Esconde o marcador nativo */
+}
+
+.faq-item summary::before {
+    content: '+'; /* Adiciona um ícone de '+' antes da pergunta */
+    font-size: 1.2em;
+    margin-right: 10px;
+    color: var(--cor-principal, #003366);
+    transition: transform 0.3s;
+}
+
+/* Altera o ícone para '-' quando a resposta estiver aberta */
+.faq-item[open] summary::before {
+    content: '−'; 
+    transform: rotate(360deg);
+}
+
+/* Estilo da Resposta (o conteúdo) */
+.faq-resposta {
+    padding: 10px 20px 15px 20px;
+    border-top: 1px solid #eee; /* Linha fina separando pergunta e resposta */
+    font-size: 0.95em;
+    line-height: 1.6;
+}
+
+
+/*Responsividade em aparelhos mobile*/
+@media (min-width: 600px){
+    .botao{
+        width: 300px;
+        font-size: 1.3em;
+    }
+}
