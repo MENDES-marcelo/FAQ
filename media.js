@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnBachareladoNova = document.getElementById('btn-bacharelado-nova');
     const btnTecnologoNova = document.getElementById('btn-tecnologo-nova');
     const btnPraticasNova = document.getElementById('btn-praticas-nova');
-    const btnAntiga = document.getElementById('btn-antiga'); 
+    // const btnAntiga = document.getElementById('btn-antiga'); // REMOVIDO DO CÓDIGO JS, POIS FOI REMOVIDO DO HTML
 
     const blocoInput = document.getElementById('bloco-input');
     const regraVigente = document.getElementById('regra-vigente');
@@ -33,11 +33,43 @@ document.addEventListener('DOMContentLoaded', () => {
     let tipoCalculo = null; 
     let mediaFinalGlobal = 0; // Armazena a média inicial para o cálculo do exame
 
+    // --------------------------------------------------------
+    // NOVO: LÓGICA PARA LER O PARÂMETRO DA URL
+    // --------------------------------------------------------
+    const urlParams = new URLSearchParams(window.location.search);
+    const regraSelecionada = urlParams.get('regra'); // 'nova' ou 'antiga'
+
+    let mediaMinimaAprovacao = 6.7; // Padrão 'nova' (2023+)
+    let textoRegraGeral = "Nova (2023+). Média mínima: 7,0 (corte 6.7).";
+
+    if (regraSelecionada === 'antiga') {
+        mediaMinimaAprovacao = 6.0; // Média 6.0 para até 2022
+        textoRegraGeral = "Antiga (até 2022). Média mínima: 6,0.";
+    }
+
+    // Atualiza o título ou alguma mensagem de boas-vindas para refletir a regra
+    const tituloPrincipal = document.querySelector('.container h2'); 
+    if (tituloPrincipal) {
+        tituloPrincipal.textContent = `Calculadora - Regra: ${textoRegraGeral}`;
+    }
+    // --------------------------------------------------------
+
     // Funções de Utilidade
     const esconderTodosInputs = () => {
         [notaProvaInput, notaAVAInput, notaPIMInput, notaRelatorioInput].forEach(el => el.style.display = 'none');
-        blocoExame.style.display = 'none'; // Sempre esconde o bloco exame ao mudar o tipo
+        blocoExame.style.display = 'none'; 
     };
+    
+    // NOVO: FUNÇÃO PARA LIMPAR TODOS OS INPUTS DE NOTA
+    function limparInputs() {
+        [notaProvaInput, notaAVAInput, notaPIMInput, notaRelatorioInput, notaExameInput].forEach(input => {
+            if (input) { 
+                input.value = ''; 
+            }
+        });
+        blocoInput.style.display = 'none'; // Esconde a seção de input após limpar
+        regraVigente.innerHTML = ''; // Limpa a regra específica
+    }
 
     const fecharModal = (event) => {
         if (event.target == modal || event.target == fecharBtn) {
@@ -50,50 +82,46 @@ document.addEventListener('DOMContentLoaded', () => {
     window.onclick = fecharModal;
 
 
-    // 5. Função de Seleção da Regra (Tipos 0, 1, 2, 3)
+    // 5. Função de Seleção da Regra (Tipos 0, 1, 2, 3) - O TIPO 3 FOI ABSORVIDO PELA URL
     function selecionarRegra(tipo) {
         tipoCalculo = tipo;
         blocoInput.style.display = 'block'; 
         resultadoDiv.style.display = 'none';
         esconderTodosInputs();
 
-        let textoRegra = '';
+        let textoRegraEspecifica = '';
+        const regraAprovacaoDisplay = mediaMinimaAprovacao === 6.0 ? "6,0" : "7,0 (corte 6.7)";
 
-        if (tipo === 0) { // Bacharelado/Nova: (9P + 1A) / 10
-            textoRegra = "Regra: **Bacharelado (90/10) - Nova**. Média mínima: 7,0 (corte 6.7).";
+        if (tipo === 0) { // Bacharelado: (9P + 1A) / 10
+            textoRegraEspecifica = `Regra de Cálculo: **Bacharelado (90/10)**. Corte: ${regraAprovacaoDisplay}.`;
             notaProvaInput.style.display = 'inline-block'; notaProvaInput.placeholder = "Nota da Prova (Peso 9)";
             notaAVAInput.style.display = 'inline-block'; notaAVAInput.placeholder = "Nota AVA (Peso 1)";
             
-        } else if (tipo === 1) { // Tecnólogo/Nova: (7P + 2M + 1A) / 10
-            textoRegra = "Regra: **Tecnólogo (70/20/10) - Nova**. Média mínima: 7,0 (corte 6.7).";
+        } else if (tipo === 1) { // Tecnólogo: (7P + 2M + 1A) / 10
+            textoRegraEspecifica = `Regra de Cálculo: **Tecnólogo (70/20/10)**. Corte: ${regraAprovacaoDisplay}.`;
             notaProvaInput.style.display = 'inline-block'; notaProvaInput.placeholder = "Nota da Prova (Peso 7)";
             notaPIMInput.style.display = 'inline-block'; notaPIMInput.placeholder = "Nota PIM (Peso 2)";
             notaAVAInput.style.display = 'inline-block'; notaAVAInput.placeholder = "Nota AVA (Peso 1)";
             
-        } else if (tipo === 2) { // Práticas/Nova: (7P + 3R) / 10
-            textoRegra = "Regra: **Práticas (70/30) - Nova**. Média mínima: 7,0 (corte 6.7).";
+        } else if (tipo === 2) { // Práticas: (7P + 3R) / 10
+            textoRegraEspecifica = `Regra de Cálculo: **Práticas (70/30)**. Corte: ${regraAprovacaoDisplay}.`;
             notaProvaInput.style.display = 'inline-block'; notaProvaInput.placeholder = "Nota da Prova (Peso 7)";
             notaRelatorioInput.style.display = 'inline-block'; notaRelatorioInput.placeholder = "Nota Relatório (Peso 3)";
-            
-        } else if (tipo === 3) { // Antiga (6.0)
-            textoRegra = "Regra: **Qualquer Curso - Antiga**. Média mínima: 6,0. (Será usado o cálculo 90/10 como exemplo de input)";
-            notaProvaInput.style.display = 'inline-block'; notaProvaInput.placeholder = "Nota da Prova (Peso 9)";
-            notaAVAInput.style.display = 'inline-block'; notaAVAInput.placeholder = "Nota AVA (Peso 1)";
-        }
+        } 
 
-        regraVigente.innerHTML = textoRegra;
+        regraVigente.innerHTML = textoRegraEspecifica;
     }
 
-    // 6. Listeners para os botões de seleção
+    // 6. Listeners para os botões de seleção de FÓRMULA
     btnBachareladoNova.addEventListener('click', () => selecionarRegra(0));
     btnTecnologoNova.addEventListener('click', () => selecionarRegra(1));
     btnPraticasNova.addEventListener('click', () => selecionarRegra(2));
-    btnAntiga.addEventListener('click', () => selecionarRegra(3));
+    // O Listener do btnAntiga foi removido, pois a regra de corte é definida pela URL
 
     // 7. Listener para o botão de Cálculo Regular
     btnCalcular.addEventListener('click', () => {
         if (tipoCalculo === null) {
-            alert('Selecione um tipo de cálculo primeiro.');
+            alert('Selecione um tipo de cálculo (Bacharelado, Tecnólogo, ou Práticas) primeiro.');
             return;
         }
 
@@ -113,10 +141,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let mediaFinal = 0;
-        let mediaMinimaAprovacao = 0;
 
-        // CÁLCULO DA MÉDIA
-        if (tipoCalculo === 0 || tipoCalculo === 3) { 
+        // CÁLCULO DA MÉDIA (tipos 0 e 3 são a mesma fórmula, por isso simplificamos)
+        if (tipoCalculo === 0) { 
             mediaFinal = ((9 * notaP) + (1 * notaA)) / 10;
         } else if (tipoCalculo === 1) { 
             mediaFinal = ((7 * notaP) + (2 * notaM) + (1 * notaA)) / 10;
@@ -127,13 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Armazena a média inicial globalmente
         mediaFinalGlobal = mediaFinal;
 
-        // APLICAÇÃO DA REGRA DE APROVAÇÃO
-        if (tipoCalculo === 3) { 
-            mediaMinimaAprovacao = 6.0;
-        } else { 
-            mediaMinimaAprovacao = 6.7;
-        }
-
+        // APLICAÇÃO DA REGRA DE APROVAÇÃO (USA O VALOR DEFINIDO PELA URL)
         const aprovado = mediaFinalGlobal >= mediaMinimaAprovacao;
         
         // Resetar o bloco do exame
@@ -145,7 +166,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Reprovado na Média Regular: Oferece Exame
             modalTitulo.innerHTML = '⚠️ ATENÇÃO! ⚠️';
             modalStatus.className = 'status-reprovado';
-            modalStatus.textContent = 'REPROVADO NA MÉDIA REGULAR.';
+            modalStatus.textContent = 'EXAME.';
             modalDetalhes.innerHTML = `
                 <p>Sua Média Inicial Calculada é: <strong>${mediaFinalGlobal.toFixed(2)}</strong></p>
                 <p>Média mínima para aprovação: <strong>${mediaMinimaAprovacao.toFixed(2).replace('.', ',')}</strong>.</p>
@@ -154,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Exibir o bloco de cálculo do exame
             mediaParaExameP.innerHTML = `Sua média inicial para o exame é: <strong>${mediaFinalGlobal.toFixed(2)}</strong>`;
-            blocoExame.style.display = 'flex'; // Usar flex ou block, dependendo do seu CSS
+            blocoExame.style.display = 'flex'; 
         } else {
             // Aprovado
             modalTitulo.innerHTML = '🎉 PARABÉNS! 🎉';
@@ -168,6 +189,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Exibe o modal
         modal.style.display = 'block';
+
+        // >>> CHAMADA PARA LIMPAR OS INPUTS <<<
+        limparInputs(); 
     });
 
 
@@ -213,5 +237,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Esconde o bloco de cálculo do exame após o resultado final
         blocoExame.style.display = 'none';
+        
+        // Limpa o input do exame (apesar de ser escondido, é bom limpar)
+        notaExameInput.value = '';
     });
 });
